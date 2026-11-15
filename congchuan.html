@@ -48,17 +48,14 @@ input:focus{outline:2px solid var(--t);outline-offset:-1px}
 .btn:hover{background:var(--t2)}.btn.g{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed}
 .msg{padding:9px 12px;border-radius:8px;background:var(--warn);color:var(--warnk);margin:0 0 12px;font-size:13px}
 .rule{font-size:12px;color:var(--muted);margin-top:14px}
-.sc{overflow-x:auto;margin-bottom:16px}
 .sc{overflow:auto;max-height:calc(100vh - 340px);min-height:260px;margin-bottom:16px}
 table.x{border-collapse:separate;border-spacing:0;min-width:100%}
 .x th,.x td{border:0;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:6px 12px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .x th{background:var(--thd);font-weight:600;border-top:1px solid var(--grid)}
 .x th:first-child,.x td:first-child{border-left:1px solid var(--grid)}
-/* tiêu đề dính trên, cột đầu dính trái */
 .x thead th{position:sticky;top:0;z-index:3}
 .x th:first-child,.x td:first-child{position:sticky;left:0;z-index:2;background:var(--panel)}
 .x thead th:first-child{z-index:4;background:var(--thd)}
-/* bảng chi tiết tài xế: dính thêm cột Tài xế */
 .x.f2 th:first-child,.x.f2 td:first-child{min-width:56px;width:56px}
 .x.f2 td.nm,.x.f2 th.nmh{position:sticky;left:56px;z-index:2;background:var(--panel);text-align:left}
 .x.f2 th.nmh{z-index:4;background:var(--thd)}
@@ -80,8 +77,12 @@ table.x{border-collapse:separate;border-spacing:0;min-width:100%}
 .chip.on{background:var(--t);border-color:var(--t);color:#fff}
 .tg{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600}
 .tg.m{background:#dff3e7;color:#0a7a55}.tg.v{background:#fff1cc;color:#8a6200}.tg.y{background:#fde3df;color:#b4301f}
+.x th.l{text-align:left}
+.sc.fit{min-height:0}
+.sb{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.sb.st-ur{background:#fff1cc;color:#8a6200}.sb.st-ne{background:#fde3df;color:#b4301f}.sb.st-rc{background:#dbeafe;color:#1d4ed8}.sb.st-rv{background:#cffafe;color:#0e7490}.sb.st-ri{background:#ede9fe;color:#6d28d9}.sb.st-fi{background:#dff3e7;color:#0a7a55}.sb.st-rj,.sb.st-x{background:#e5e7eb;color:#4b5563}
+@media (prefers-color-scheme:dark){.sb.st-ur{background:rgba(240,190,60,.2);color:#f5d27a}.sb.st-ne{background:rgba(255,120,100,.2);color:#ffa597}.sb.st-rc{background:rgba(96,150,255,.2);color:#9fc0ff}.sb.st-rv{background:rgba(60,200,230,.2);color:#85e0f2}.sb.st-ri{background:rgba(160,120,255,.2);color:#c6b0ff}.sb.st-fi{background:rgba(70,210,150,.2);color:#6fe0b0}.sb.st-rj,.sb.st-x{background:rgba(160,170,180,.2);color:#c3cbd2}}
 select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-
 .stage{position:relative;overflow:hidden;border-radius:16px;margin:4px 0 18px;padding:26px 16px 0;display:flex;gap:14px;align-items:flex-end;justify-content:center;flex-wrap:wrap;color:#fff;
  background:radial-gradient(ellipse 60% 70% at 50% -5%,rgba(255,215,110,.38),transparent 70%),radial-gradient(circle at 15% 90%,rgba(20,170,160,.25),transparent 45%),linear-gradient(180deg,#0a2a2c,#061619)}
 .stage::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,225,150,.5) 1px,transparent 1.6px);background-size:90px 90px,140px 140px;background-position:0 0,40px 60px;opacity:.35;animation:drift 22s linear infinite}
@@ -135,6 +136,8 @@ select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
   <div class="nav" data-p="rank"><svg class="i" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Top doanh thu (2D)</div>
   <div class="nav" data-p="r3"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Top vinh danh 3D</div>
   <div class="nav" data-p="sap"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Chi tiết theo Mã SAP</div>
+  <div class="nav" data-p="fleet"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Tổng hợp đội xe</div>
+  <div class="nav" data-p="fraud"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Đối soát gian lận</div>
 </aside>
 <main>
   <div class="crumb">GSM Portal / <b id="crumb">Trang chủ</b></div>
@@ -142,11 +145,12 @@ select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
 
   <section id="p-home">
     <h2>Tính ngày công tài xế</h2>
-    <p class="lead">Chạy ngoại tuyến trên trình duyệt, dữ liệu không gửi đi đâu. Tải 2 file Excel rồi chọn công cụ.</p>
+    <p class="lead">Chạy ngoại tuyến trên trình duyệt, dữ liệu không gửi đi đâu. Tải file dữ liệu rồi chọn công cụ.</p>
     <div class="sec">Dữ liệu đầu vào</div>
     <div class="cards">
       <label class="card" id="cAtt"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6"/></svg></div><div><b>File chấm công</b><span id="iAtt">statistic_attendance_tracking · chọn nhiều file được, tải thêm sẽ gộp vào</span></div><input type="file" accept=".xlsx,.xls" id="fAtt" multiple></label>
       <label class="card" id="cDrv"><div class="ico"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><div><b>File tài xế (driver)</b><span id="iDrv">Lấy cột Đội/Tổ · chọn nhiều file được, tải thêm sẽ gộp vào</span></div><input type="file" accept=".xlsx,.xls" id="fDrv" multiple></label>
+      <label class="card" id="cFr"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><div><b>File Fraud Explanation (.csv)</b><span id="iFr">Danh sách sự kiện gian lận · chọn nhiều file được, gộp theo Event ID</span></div><input type="file" accept=".csv" id="fFr" multiple></label>
     </div>
     <div class="sec">Công cụ</div>
     <div class="cards">
@@ -154,6 +158,8 @@ select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
       <div class="card" data-p="rank"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><div><b>Top doanh thu (2D)</b><span>Xếp hạng, chia tài xế mạnh / vừa / yếu, xuất Excel</span></div></div>
       <div class="card" data-p="r3"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div><div><b>Top vinh danh 3D</b><span>Bục cúp 3D, hiệu ứng vinh danh top 1-2-3</span></div></div>
       <div class="card" data-p="sap"><div class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div><b>Chi tiết theo Mã SAP</b><span>Tỉ lệ nhận, huỷ, đáp ứng, km, công từng ngày</span></div></div>
+      <div class="card" data-p="fleet"><div class="ico"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><div><b>Tổng hợp đội xe</b><span>Doanh số, km, giờ online, tỉ lệ nhận/huỷ/đáp ứng của cả đội</span></div></div>
+      <div class="card" data-p="fraud"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><div><b>Đối soát gian lận</b><span>Nối file Fraud với file driver để ra Tổ, dịch trạng thái sang tiếng Việt</span></div></div>
     </div>
     <div class="rule">Quy tắc: <b>Đủ công</b> khi tổng công ≥ 1 (Công chính + đào tạo + công tác + nghỉ hưởng lương + nghỉ BHXH), ngược lại là <b>Không công</b>.</div>
   </section>
@@ -198,14 +204,32 @@ select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid va
     </div><div id="oS"></div>
   </section>
 
+  <section id="p-fleet" hidden>
+    <h2>Tổng hợp đội xe</h2><p class="lead">Nhập mã <b>Đội</b> (hoặc Tổ) để xem tổng doanh số, km, số cuốc, thời gian online/vận doanh và các tỉ lệ của cả đội.</p>
+    <div class="bar" data-bar>
+      <div><label>Đội (BDU.DOIXE01) hoặc Tổ</label><input type="text" id="qF" list="teams" placeholder="BDU.DOIXE01" autocomplete="off"></div>
+      <div><label>Từ ngày</label><input type="date" class="dF"></div><div><label>Đến ngày</label><input type="date" class="dT"></div>
+      <div><label>Sắp xếp tài xế</label><select id="sF"><option value="rev">Doanh số: cao → thấp</option><option value="km">Km vận doanh: cao → thấp</option><option value="kmd">Km ngày đủ công: cao → thấp</option><option value="dy">Ngày đủ công: nhiều → ít</option><option value="to">Theo Tổ</option><option value="name">Tên A → Z</option></select></div><button class="btn" id="gF">Tổng hợp</button><button class="btn g" id="xF" disabled>Xuất Excel</button>
+    </div><div id="oF"></div>
+  </section>
+
+  <section id="p-fraud" hidden>
+    <h2>Đối soát gian lận</h2><p class="lead">Nối file Fraud Explanation với file driver (Driver ID = Mã SAP) để biết sự kiện thuộc <b>Tổ</b> nào. Trạng thái, hành vi, lý do được dịch sang tiếng Việt.</p>
+    <div class="bar" data-bar>
+      <div><label>Đội hoặc Tổ (trống = tất cả)</label><input type="text" id="qFr" list="teams" placeholder="BDU.DOIXE01" autocomplete="off"></div>
+      <div><label>Từ ngày (ngày sự kiện)</label><input type="date" id="frD1"></div><div><label>Đến ngày</label><input type="date" id="frD2"></div>
+      <div><label>Trạng thái</label><select id="frSt"><option value="all">Tất cả</option></select></div>
+      <button class="btn" id="gFr">Đối soát</button><button class="btn g" id="xFr" disabled>Xuất Excel</button>
+    </div><div id="oFr"></div>
+  </section>
+
   </div>
 </main>
 </div>
-
 <script>
 (function(){
 'use strict';
-var att=[],drv=[],bySap=new Map(),all=[],lastT=null,lastS=null,lastR=null,last3=null;
+var att=[],drv=[],bySap=new Map(),all=[],lastT=null,lastS=null,lastR=null,last3=null,lastF=null;
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function num(v){var n=parseFloat(String(v==null?'':v).replace(',','.'));return isNaN(n)?0:n}
@@ -237,9 +261,9 @@ function refreshTeams(){
   var dl=$('teams');dl.innerHTML='';Object.keys(t).sort().forEach(function(x){var o=document.createElement('option');o.value=x;dl.appendChild(o)});
 }
 /* điều hướng */
-var names={home:'Trang chủ',team:'Tra cứu theo Tổ',rank:'Top doanh thu (2D)',r3:'Top vinh danh 3D',sap:'Chi tiết theo Mã SAP'};
+var names={home:'Trang chủ',team:'Tra cứu theo Tổ',rank:'Top doanh thu (2D)',r3:'Top vinh danh 3D',sap:'Chi tiết theo Mã SAP',fleet:'Tổng hợp đội xe',fraud:'Đối soát gian lận'};
 function go(p){
-  ['home','team','rank','r3','sap'].forEach(function(x){$('p-'+x).hidden=x!==p});
+  ['home','team','rank','r3','sap','fleet','fraud'].forEach(function(x){$('p-'+x).hidden=x!==p});
   [].forEach.call(document.querySelectorAll('.nav'),function(n){n.classList.toggle('on',n.dataset.p===p)});
   $('crumb').textContent=names[p];
 }
@@ -282,8 +306,8 @@ drop('cDrv','fDrv',function(files){
     refreshTeams();
   });
 });
-/* đồng bộ ô ngày giữa 2 tab */
-document.addEventListener('change',function(e){var c=e.target.classList;if(c.contains('dF')||c.contains('dT')){var k=c.contains('dF')?'.dF':'.dT';[].forEach.call(document.querySelectorAll(k),function(i){i.value=e.target.value});if(lastT)runT();if(lastS)runS();if(lastR)runR();if(last3)run3()}});
+/* đồng bộ ô ngày giữa các tab */
+document.addEventListener('change',function(e){var c=e.target.classList;if(c.contains('dF')||c.contains('dT')){var k=c.contains('dF')?'.dF':'.dT';[].forEach.call(document.querySelectorAll(k),function(i){i.value=e.target.value});if(lastT)runT();if(lastS)runS();if(lastR)runR();if(last3)run3();if(lastF)runF()}});
 function range(){
   if(!all.length)return null;var f=document.querySelector('.dF').value,t=document.querySelector('.dT').value;if(!f||!t)return null;
   var a=key(unIso(f)),b=key(unIso(t));return all.filter(function(d){var k=key(d);return k>=a&&k<=b}).reverse();
@@ -462,7 +486,7 @@ function exportR(){
   xl({sheets:sh,n:'top_doanh_thu'+(RK.q?'_'+RK.q:'')});
 }
 
-/* chi tiết theo SAP: bảng 1 (doanh số) + bảng 2 ("chi tiết") như 2 ảnh mẫu */
+/* chi tiết theo SAP */
 var MET=[['Tỉ lệ nhận chuyến',dec],['Tỉ lệ huỷ chuyến',dec],['Tỷ lệ đáp ứng',dec],['Số cuốc xe hoàn thành',dec],['Số km vận doanh',dec],['Thời gian online',raw],['Thời gian vận doanh',raw]];
 function runS(){
   var out=$('oS'),q=$('qS').value.trim();lastS=null;$('xS').disabled=true;
@@ -472,7 +496,6 @@ function runS(){
   var ds=range();if(!ds||!ds.length){out.innerHTML='<div class="msg">Khoảng ngày đã chọn không có dữ liệu. File chấm công có dữ liệu từ '+attRange()+'.</div>';return}
   var any=map.values().next().value,d=drv.filter(function(r){return r['Mã SAP']===q})[0],name=(d&&d['Họ & tên'])||any['Họ & tên']||'',to=d?d['Tổ']:'';
   var cs=ds.map(function(x){return map.get(x)||null}),rev=0,dy=0;cs.forEach(function(r){if(r){rev+=num(r['Tổng giá trị cuốc xe']);if(cong(r)>=1)dy++}});
-  var head='<tr>';
   var h='<div class="sum"><div class="st"><b style="font-size:16px">'+esc(name)+'</b><span>'+esc(q)+(to?' · '+esc(to):'')+'</span></div><div class="st"><b>'+fmt(rev)+'</b><span>Tổng doanh số</span></div><div class="st"><b>'+dy+' / '+ds.length+'</b><span>Ngày đủ công</span></div></div>';
   var ths=ds.map(function(x){return'<th>'+x+'</th>'}).join('');
   h+='<div class="sc"><table class="x"><thead><tr><th>'+esc(name)+'</th>'+ths+'</tr></thead><tbody><tr><td class="l">Doanh số</td>'+cs.map(function(c){return'<td>'+(c?num(c['Tổng giá trị cuốc xe']).toLocaleString('en-US'):'—')+'</td>'}).join('')+'</tr></tbody></table></div>';
@@ -484,6 +507,200 @@ function runS(){
   a.push(['Tổng công'].concat(cs.map(function(c){return c?cong(c):''})));a.push(['Trạng thái công'].concat(cs.map(stt)));
   out.innerHTML=h;lastS={sheets:[['Kết quả',a]],n:'chitiet_'+q};$('xS').disabled=false;
 }
+
+/* tổng hợp đội xe */
+function tsec(v){
+  if(typeof v==='number')return v*86400;
+  var m=String(v==null?'':v).match(/(\d+):(\d+)(?::(\d+))?/);
+  return m?(+m[1])*3600+(+m[2])*60+(+(m[3]||0)):0;
+}
+function fT(s){s=Math.round(s);return p2(Math.floor(s/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60)}
+function f2(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
+var FM=[['Doanh số (Tổng giá trị cuốc xe)','rev',fmt],['Số km vận doanh','km',f2],['Km ngày đủ công','kmd',f2],['Số cuốc xe hoàn thành','tr',fmt],
+  ['Thời gian online','on',fT],['Thời gian vận doanh','op',fT],
+  ['Tỉ lệ nhận chuyến (TB)','ac',f2],['Tỉ lệ huỷ chuyến (TB)','ca',f2],['Tỷ lệ đáp ứng (TB)','re',f2],['Lượt đủ công (tài xế-ngày)','dy',fmt],['Số tài xế có dữ liệu','n',fmt]];
+var FMX=FM.slice(0,-1);
+function agg(rs){
+  var o={n:rs.length,rev:0,km:0,kmd:0,tr:0,on:0,op:0,ac:0,ca:0,re:0,dy:0};
+  rs.forEach(function(c){var km=num(c['Số km vận doanh']);o.rev+=num(c[REV]);o.km+=km;if(cong(c)>=1){o.dy++;o.kmd+=km}
+    o.tr+=num(c['Số cuốc xe hoàn thành']);o.on+=tsec(c['Thời gian online']);o.op+=tsec(c['Thời gian vận doanh']);
+    o.ac+=num(c['Tỉ lệ nhận chuyến']);o.ca+=num(c['Tỉ lệ huỷ chuyến']);o.re+=num(c['Tỷ lệ đáp ứng'])});
+  if(o.n){o.ac/=o.n;o.ca/=o.n;o.re/=o.n}
+  return o;
+}
+function raw2(o,k){return (k==='on'||k==='op')?fT(o[k]):Math.round(o[k]*100)/100}
+function runF(){
+  var out=$('oF'),raw0=$('qF').value.trim(),q=ncode(raw0);lastF=null;$('xF').disabled=true;
+  if(!att.length||!drv.length){out.innerHTML='<div class="msg">Hãy tải đủ file chấm công và file tài xế ở Trang chủ.</div>';return}
+  if(!q){out.innerHTML='<div class="msg">Nhập mã Đội (BDU.DOIXE01) hoặc mã Tổ.</div>';return}
+  var ds=range();if(!ds||!ds.length){out.innerHTML='<div class="msg">Khoảng ngày đã chọn không có dữ liệu. File chấm công có dữ liệu từ '+attRange()+'.</div>';return}
+  var mem=drv.filter(function(r){return inScope(r,q)});
+  if(!mem.length){out.innerHTML='<div class="msg">'+emptyMsg(q)+'</div>';return}
+  var perDay=ds.map(function(){return[]}),perTo={},allR=[],DR=[];
+  mem.forEach(function(m){
+    var map=bySap.get(m['Mã SAP']);if(!map)return;var to=String(m['Tổ']||'(không có tổ)'),cs=[];
+    ds.forEach(function(d,i){var c=map.get(d);if(c){perDay[i].push(c);allR.push(c);cs.push({d:d,c:c});(perTo[to]||(perTo[to]={rs:[],sp:{}})).rs.push(c);perTo[to].sp[m['Mã SAP']]=1}});
+    if(cs.length)DR.push({sap:m['Mã SAP'],name:m['Họ & tên']||'',to:to,cs:cs,a:agg(cs.map(function(x){return x.c}))});
+  });
+  if(!allR.length){out.innerHTML='<div class="msg">'+emptyMsg(q)+'</div>';return}
+  var days=perDay.map(agg),tot=agg(allR);tot.n=DR.length;
+  var byRev=DR.slice().sort(function(a,b){return b.a.rev-a.a.rev});byRev.forEach(function(r,i){r.rank=i&&byRev[i-1].a.rev===r.a.rev?byRev[i-1].rank:i+1});
+  var sm=$('sF').value;
+  DR.sort(function(x,y){if(sm==='name')return x.name<y.name?-1:x.name>y.name?1:0;if(sm==='to')return x.to<y.to?-1:x.to>y.to?1:y.a.rev-x.a.rev;return y.a[sm]-x.a[sm]||y.a.rev-x.a.rev});
+  var h='<div class="sum"><div class="st"><b>'+esc(raw0.toUpperCase())+'</b><span>Phạm vi · '+Object.keys(perTo).length+' tổ</span></div><div class="st"><b>'+DR.length+'</b><span>Tài xế có dữ liệu</span></div>'
+    +'<div class="st"><b>'+fmt(tot.rev)+'</b><span>Tổng doanh số</span></div><div class="st"><b>'+f2(tot.km)+'</b><span>Tổng km vận doanh</span></div><div class="st"><b>'+f2(tot.kmd)+'</b><span>Km ngày đủ công</span></div>'
+    +'<div class="st"><b>'+fmt(tot.tr)+'</b><span>Tổng số cuốc</span></div><div class="st"><b>'+fT(tot.on)+'</b><span>Tổng giờ online</span></div><div class="st"><b>'+fT(tot.op)+'</b><span>Tổng giờ vận doanh</span></div></div>';
+  h+='<div class="sec">Toàn đội theo ngày</div><div class="sc fit"><table class="x"><thead><tr><th>Chỉ số</th>'+ds.map(function(d){return'<th>'+d+'</th>'}).join('')+'<th>Tổng / TB</th></tr></thead><tbody>';
+  FM.forEach(function(f){h+='<tr><td class="l">'+f[0]+'</td>'+days.map(function(o){return'<td>'+(o.n?f[2](o[f[1]]):'—')+'</td>'}).join('')+'<td><b>'+f[2](tot[f[1]])+'</b></td></tr>'});
+  h+='</tbody></table></div>';
+  var tos=Object.keys(perTo).sort(),tA={};tos.forEach(function(t){tA[t]=agg(perTo[t].rs);tA[t].dr=Object.keys(perTo[t].sp).length});
+  tos.sort(function(a,b){return tA[b].rev-tA[a].rev});
+  h+='<div class="sec">Theo từng Tổ (cả khoảng ngày)</div><div class="sc fit"><table class="x"><thead><tr><th>Tổ</th><th>Tài xế</th>'+FMX.map(function(f){return'<th>'+f[0]+'</th>'}).join('')+'</tr></thead><tbody>';
+  tos.forEach(function(t){h+='<tr><td class="l"><b>'+esc(t)+'</b></td><td>'+tA[t].dr+'</td>'+FMX.map(function(f){return'<td>'+f[2](tA[t][f[1]])+'</td>'}).join('')+'</tr>'});
+  h+='</tbody></table></div>';
+  h+='<div class="sec">Chi tiết từng tài xế ('+DR.length+')</div><div class="sc"><table class="x f2"><thead><tr><th>Hạng</th><th class="nmh">Tài xế</th><th>Ngày có dữ liệu</th><th>Ngày đủ công</th><th>Doanh số</th><th>Số cuốc</th><th>Km vận doanh</th><th>Km ngày đủ công</th><th>Giờ online</th><th>Giờ vận doanh</th><th>Nhận chuyến TB</th><th>Huỷ TB</th><th>Đáp ứng TB</th></tr></thead><tbody>';
+  DR.forEach(function(r){var a=r.a;h+='<tr><td class="l"><b>'+r.rank+'</b></td><td class="nm"><b>'+esc(r.name)+'</b><small>'+esc(r.sap)+' · '+esc(r.to)+'</small></td><td>'+a.n+' / '+ds.length+'</td><td class="'+(a.dy?'d':'k')+'"><b>'+a.dy+'</b></td><td><b>'+fmt(a.rev)+'</b></td><td>'+fmt(a.tr)+'</td><td>'+f2(a.km)+'</td><td><b>'+f2(a.kmd)+'</b></td><td>'+fT(a.on)+'</td><td>'+fT(a.op)+'</td><td>'+f2(a.ac)+'</td><td>'+f2(a.ca)+'</td><td>'+f2(a.re)+'</td></tr>'});
+  h+='<tr><td class="l" colspan="2"><b>TỔNG / TB</b></td><td></td><td><b>'+tot.dy+'</b></td><td><b>'+fmt(tot.rev)+'</b></td><td><b>'+fmt(tot.tr)+'</b></td><td><b>'+f2(tot.km)+'</b></td><td><b>'+f2(tot.kmd)+'</b></td><td><b>'+fT(tot.on)+'</b></td><td><b>'+fT(tot.op)+'</b></td><td>'+f2(tot.ac)+'</td><td>'+f2(tot.ca)+'</td><td>'+f2(tot.re)+'</td></tr>';
+  out.innerHTML=h+'</tbody></table></div><div class="rule" style="margin-top:0">Doanh số = Tổng giá trị cuốc xe. Km, số cuốc, giờ online, giờ vận doanh là <b>tổng</b>; các tỉ lệ là <b>trung bình</b>. <b>Km ngày đủ công</b> = km vận doanh cộng riêng các ngày tài xế đủ công (tổng công ≥ 1). Excel có thêm sheet “Theo tài xế” và “Chi tiết ngày” (từng tài xế, từng ngày).</div>';
+  var a=[['Chỉ số'].concat(ds,['Tổng / TB'])];
+  FM.forEach(function(f){a.push([f[0]].concat(days.map(function(o){return o.n?raw2(o,f[1]):''}),[raw2(tot,f[1])]))});
+  var b=[['Tổ','Số tài xế'].concat(FMX.map(function(f){return f[0]}))];
+  tos.forEach(function(t){b.push([t,tA[t].dr].concat(FMX.map(function(f){return raw2(tA[t],f[1])})))});
+  var c=[['Hạng','Mã SAP','Họ & tên','Tổ','Ngày có dữ liệu','Ngày đủ công','Doanh số','Số cuốc','Km vận doanh','Km ngày đủ công','Giờ online','Giờ vận doanh','Nhận chuyến TB','Huỷ TB','Đáp ứng TB']];
+  DR.forEach(function(r){var x=r.a;c.push([r.rank,r.sap,r.name,r.to,x.n,x.dy,x.rev,x.tr,Math.round(x.km*100)/100,Math.round(x.kmd*100)/100,fT(x.on),fT(x.op),Math.round(x.ac*100)/100,Math.round(x.ca*100)/100,Math.round(x.re*100)/100])});
+  var dd=[DH];
+  DR.forEach(function(r){r.cs.forEach(function(x){var k=x.c;dd.push([r.sap,r.name,r.to,x.d,num(k[REV]),dec(k['Tỉ lệ nhận chuyến']),dec(k['Tỉ lệ huỷ chuyến']),dec(k['Tỷ lệ đáp ứng']),dec(k['Số cuốc xe hoàn thành']),dec(k['Số km vận doanh']),k['Thời gian online'],k['Thời gian vận doanh'],k['Hệ thống chấm công'],cong(k),stt(k)])})});
+  lastF={sheets:[['Theo ngày',a],['Theo Tổ',b],['Theo tài xế',c],['Chi tiết ngày',dd]],n:'tonghop_doi_'+q};$('xF').disabled=false;
+}
+$('gF').onclick=runF;$('sF').onchange=runF;$('qF').addEventListener('keydown',function(e){if(e.key==='Enter')runF()});$('xF').onclick=function(){if(lastF)xl(lastF)};
+
+/* ===== đối soát gian lận ===== */
+var FRD=[],frMap=new Map(),lastFr=null;
+var V_ST={'Under review':'Đang xem xét','Need explanation':'Cần giải trình','Report confirmed':'Đã xác nhận báo cáo','Reviewed':'Đã xem xét','Report issued':'Đã ban hành báo cáo','Finish':'Hoàn tất','Report rejected':'Báo cáo bị từ chối'};
+var V_BV={'Ride not created':'Không tạo cuốc','Extended ride':'Kéo dài cuốc xe','Cancelled rides with an invalid reason multiple times in a day':'Huỷ cuốc nhiều lần trong ngày với lý do không hợp lệ'};
+var V_RK={high:'Cao',medium:'Trung bình',low:'Thấp'};
+var V_YN={Yes:'Có',No:'Không'};
+var V_HF={recoup_gsm:'Thu hồi (GSM)',deduct_clcv_bonus:'Trừ thưởng CLCV',recoup_customer:'Thu hồi (khách hàng)'};
+var V_LD={
+ 'Recovery only (Extended ride - due to vehicle wear)':'Chỉ thu hồi (kéo dài cuốc xe do hao mòn xe)',
+ 'Failed to control the taxi light':'Không điều khiển đèn taxi đúng quy định',
+ 'Other reason':'Lý do khác',
+ 'Recovery only (Failed to create the ride, reported to the Company, but has not yet transferred the money to the Company)':'Chỉ thu hồi (không tạo được cuốc, đã báo Công ty nhưng chưa nộp tiền về Công ty)',
+ 'Not a violation - Taxi light malfunction & driver reported it to the team':'Không vi phạm - đèn taxi hỏng và tài xế đã báo tổ',
+ 'Vehicle broke down; driver went to the garage for repairs':'Xe hỏng, tài xế đưa xe vào garage sửa chữa',
+ 'Not a violation - Data error, needs additional checking (specify details)':'Không vi phạm - lỗi dữ liệu, cần kiểm tra thêm (nêu chi tiết)',
+ 'Driver cancelled more than 12 rides/week':'Tài xế huỷ hơn 12 cuốc/tuần',
+ 'Incorrect operation caused a discrepancy in the distance reported with a passenger onboard':'Thao tác sai gây chênh lệch quãng đường khi đang có khách',
+ 'The depot has already handled the violation for this ride':'Depot đã xử lý vi phạm của cuốc này'};
+var V_SC={'Under review':'ur','Need explanation':'ne','Report confirmed':'rc','Reviewed':'rv','Report issued':'ri','Finish':'fi','Report rejected':'rj'};
+function sbadge(s,n){return'<span class="sb st-'+(V_SC[s]||'x')+'">'+esc(vi(V_ST,s))+(n!=null?' · '+n:'')+'</span>'}
+function vi(m,v){v=String(v==null?'':v).trim();return m[v]||v}
+function viMulti(m,v){return String(v||'').split(';').map(function(x){return vi(m,x)}).filter(Boolean).join('; ')}
+function viVG(v){var m=String(v||'').match(/(\d+)$/);return m?'Nhóm '+m[1]:String(v||'')}
+function shortId(v){v=String(v||'');return v.length>16?v.slice(0,8)+'…'+v.slice(-4):v}
+function dmy(s){var m=String(s||'').slice(0,10).split('-');return m.length===3?m[2]+'/'+m[1]+'/'+m[0]:String(s||'')}
+function mny(r,k){var v=r[k];return v===''||v==null?'':num(v)}
+var FC=[
+ ['Mã sự kiện',function(r){return r['Event ID']}],
+ ['Ngày xảy ra',function(r){return dmy(r['Event Date'])}],
+ ['Mã SAP',function(r){return String(r['Driver ID']).trim()}],
+ ['Họ tên',function(r){return r['Driver Name']}],
+ ['Hành vi cụ thể',function(r){return vi(V_BV,r['Specific Behavior'])}],
+ ['Trạng thái',function(r){return vi(V_ST,r['Status'])}],
+ ['Mức độ rủi ro',function(r){return vi(V_RK,r['Risk Level'])}],
+ ['Cần giải trình',function(r){return vi(V_YN,r['Need Explanation'])}],
+ ['Xác nhận gian lận',function(r){return vi(V_YN,r['Fraud Confirmation'])}],
+ ['Hạn giải trình',function(r){return dmy(r['Explanation Deadline'])}],
+ ['Lý do admin xác minh',function(r){return vi(V_LD,r['Admin Verified Reason'])}],
+ ['Người xác minh (ID)',function(r){return r['Admin Verified By']}],
+ ['Nhóm vi phạm',function(r){return viVG(r['Violation Group'])}],
+ ['Hình thức xử lý',function(r){return viMulti(V_HF,r['Handling Forms'])}],
+ ['Số tiền thu hồi',function(r){return mny(r,'Recoup Amount')}],
+ ['Tổng tiền phạt',function(r){return mny(r,'Total Penalty Amount')}],
+ ['Thu hồi (GSM)',function(r){return mny(r,'Recovery Amount (GSM)')}],
+ ['Thu hồi (khách hàng)',function(r){return mny(r,'Recovery Amount (Cus)')}],
+ ['Tỉ lệ phạt (%)',function(r){return r['Penalty Percentage']}],
+ ['Căn cứ phạt',function(r){return r['Penalty Basis']}],
+ ['Hình thức phạt',function(r){return r['Penalty Form']}],
+ ['Số khung (VIN)',function(r){return r['VIN']}],
+ ['Depot',function(r){return r['Depot']}],
+ ['Đội (theo file gian lận)',function(r){return r['Vehicle Group/Team']}]
+];
+function frVals(e){return FC.slice(0,4).map(function(f){return f[1](e.r)}).concat([e.to,e.doi,e.dk],FC.slice(4).map(function(f){return f[1](e.r)}))}
+function frHead(){return FC.slice(0,4).map(function(f){return f[0]}).concat(['Tổ (file driver)','Đội (file driver)','Đối soát'],FC.slice(4).map(function(f){return f[0]}))}
+function enrich(r){
+  var d=drvMap.get(String(r['Driver ID']).trim()),tm=String(r['Vehicle Group/Team']||'').trim();
+  var to=d?String(d['Tổ']||'').trim():'',doi=d?String(d['Đội']||'').trim():'';
+  var dk=!d?'Không có trong file driver':(doi&&ncode(doi)!==ncode(tm)?'Lệch đội':'Khớp');
+  return{r:r,to:to||'(chưa xác định tổ)',doi:doi||tm,dk:dk,sc:{'Tổ':to,'Đội':doi||tm}};
+}
+$('fFr').addEventListener('change',function(){
+  var fs=[].slice.call(this.files);this.value='';if(!fs.length)return;
+  $('iFr').textContent='Đang đọc '+fs.length+' file…';var i=0;
+  (function next(){
+    if(i>=fs.length){
+      FRD=Array.from(frMap.values());
+      var ds=FRD.map(function(r){return String(r['Event Date']).slice(0,10)}).filter(Boolean).sort();
+      $('iFr').textContent=FRD.length.toLocaleString('en-US')+' sự kiện · '+(ds.length?dmy(ds[0])+' → '+dmy(ds[ds.length-1]):'');
+      $('cFr').classList.add('ok');
+      if(ds.length){['frD1','frD2'].forEach(function(id){$(id).min=ds[0];$(id).max=ds[ds.length-1]});$('frD1').value=ds[0];$('frD2').value=ds[ds.length-1]}
+      var st={};FRD.forEach(function(r){if(r['Status'])st[r['Status']]=1});
+      $('frSt').innerHTML='<option value="all">Tất cả</option>'+Object.keys(st).sort().map(function(s){return'<option value="'+esc(s)+'">'+esc(vi(V_ST,s))+'</option>'}).join('');
+      return;
+    }
+    var f=fs[i++],rd=new FileReader();
+    rd.onload=function(e){
+      try{
+        var t=String(e.target.result).replace(/^\uFEFF/,'');
+        var wb=XLSX.read(t,{type:'string',raw:true});
+        XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:true}).forEach(function(r){var id=String(r['Event ID']||'').trim();if(id)frMap.set(id,r)});
+      }catch(x){alert('Không đọc được file '+f.name+': '+x.message)}
+      next();
+    };
+    rd.readAsText(f,'utf-8');
+  })();
+});
+function runFr(){
+  var out=$('oFr');lastFr=null;$('xFr').disabled=true;
+  if(!FRD.length){out.innerHTML='<div class="msg">Hãy tải file Fraud Explanation (.csv) ở Trang chủ.</div>';return}
+  if(!drv.length){out.innerHTML='<div class="msg">Cần file tài xế (driver) để lấy Tổ. Hãy tải file driver ở Trang chủ.</div>';return}
+  var q=ncode($('qFr').value),a=$('frD1').value,b=$('frD2').value,st=$('frSt').value;
+  var rows=FRD.map(enrich).filter(function(e){
+    var dt=String(e.r['Event Date']).slice(0,10);
+    if(q&&!inScope(e.sc,q))return false;
+    if(a&&dt<a)return false;if(b&&dt>b)return false;
+    if(st!=='all'&&e.r['Status']!==st)return false;
+    return true;
+  });
+  if(!rows.length){out.innerHTML='<div class="msg">Không có sự kiện nào khớp bộ lọc.</div>';return}
+  rows.sort(function(x,y){return x.r['Event Date']<y.r['Event Date']?1:x.r['Event Date']>y.r['Event Date']?-1:(x.to<y.to?-1:1)});
+  var drivers={},rec=0,pen=0,bad=0,G={},SL={};
+  rows.forEach(function(e){
+    drivers[e.r['Driver ID']]=1;rec+=num(e.r['Recoup Amount']);pen+=num(e.r['Total Penalty Amount']);if(e.dk!=='Khớp')bad++;
+    var s=e.r['Status'];SL[s]=(SL[s]||0)+1;
+    var g=G[e.to]||(G[e.to]={to:e.to,n:0,dr:{},rec:0,pen:0,st:{}});
+    g.n++;g.dr[e.r['Driver ID']]=1;g.rec+=num(e.r['Recoup Amount']);g.pen+=num(e.r['Total Penalty Amount']);g.st[s]=(g.st[s]||0)+1;
+  });
+  var order=Object.keys(V_ST).filter(function(s){return SL[s]}).concat(Object.keys(SL).filter(function(s){return!V_ST[s]}));
+  var gl=Object.keys(G).map(function(k){return G[k]}).sort(function(x,y){return y.n-x.n});
+  var h='<div class="sum"><div class="st"><b>'+rows.length+'</b><span>Sự kiện</span></div><div class="st"><b>'+Object.keys(drivers).length+'</b><span>Tài xế</span></div><div class="st"><b>'+gl.length+'</b><span>Tổ</span></div><div class="st"><b>'+fmt(rec)+'</b><span>Tổng tiền thu hồi</span></div><div class="st"><b>'+fmt(pen)+'</b><span>Tổng tiền phạt</span></div><div class="st"><b style="color:'+(bad?'var(--no)':'var(--ok)')+'">'+bad+'</b><span>Sự kiện chưa khớp file driver</span></div></div>';
+  h+='<div class="chips">'+order.map(function(s){return sbadge(s,SL[s])}).join('')+'</div>';
+  if(bad)h+='<div class="msg">'+bad+' sự kiện có mã tài xế không nằm trong file driver hoặc lệch Đội so với file driver. Xem cột “Đối soát” bên dưới; nếu thiếu, hãy tải thêm file driver của đội đó.</div>';
+  h+='<div class="sec">Tổng hợp theo Tổ</div><div class="sc fit"><table class="x"><thead><tr><th>Tổ</th><th>Sự kiện</th><th>Tài xế</th>'+order.map(function(s){return'<th>'+sbadge(s)+'</th>'}).join('')+'<th>Tiền thu hồi</th><th>Tiền phạt</th></tr></thead><tbody>';
+  gl.forEach(function(g){h+='<tr><td class="l"><b>'+esc(g.to)+'</b></td><td><b>'+g.n+'</b></td><td>'+Object.keys(g.dr).length+'</td>'+order.map(function(s){return'<td>'+(g.st[s]||'—')+'</td>'}).join('')+'<td>'+fmt(g.rec)+'</td><td>'+fmt(g.pen)+'</td></tr>'});
+  h+='</tbody></table></div><div class="sec">Chi tiết sự kiện</div><div class="sc"><table class="x"><thead><tr><th>Ngày</th><th class="l">Event ID</th><th class="l">Tài xế</th><th class="l">Tổ</th><th class="l">Hành vi</th><th class="l">Trạng thái</th><th class="l">Rủi ro</th><th class="l">Lý do admin xác minh</th><th class="l">Hình thức xử lý</th><th>Thu hồi</th><th class="l">Đối soát</th></tr></thead><tbody>';
+  rows.forEach(function(e){var r=e.r;
+    h+='<tr><td class="l">'+dmy(r['Event Date'])+'</td><td class="l idc" data-id="'+esc(r['Event ID'])+'" title="'+esc(r['Event ID'])+' — bấm để sao chép" style="color:var(--muted);cursor:copy">'+esc(shortId(r['Event ID']))+'</td><td class="nm l"><b>'+esc(r['Driver Name'])+'</b><small>'+esc(r['Driver ID'])+'</small></td><td class="l">'+esc(e.to)+'</td><td class="l">'+esc(vi(V_BV,r['Specific Behavior']))+'</td><td class="l">'+sbadge(r['Status'])+'</td><td class="l '+(r['Risk Level']==='high'?'k':'')+'">'+esc(vi(V_RK,r['Risk Level']))+'</td><td class="l" style="white-space:normal;min-width:220px">'+esc(vi(V_LD,r['Admin Verified Reason']))+'</td><td class="l">'+esc(viMulti(V_HF,r['Handling Forms']))+'</td><td>'+(num(r['Recoup Amount'])?fmt(num(r['Recoup Amount'])):'—')+'</td><td class="l '+(e.dk==='Khớp'?'d':'k')+'">'+e.dk+'</td></tr>'});
+  out.innerHTML=h+'</tbody></table></div>';
+  var s1=[frHead()].concat(rows.map(frVals));
+  var s2=[['Tổ','Số sự kiện','Số tài xế'].concat(order.map(function(s){return vi(V_ST,s)}),['Tiền thu hồi','Tiền phạt'])].concat(gl.map(function(g){return[g.to,g.n,Object.keys(g.dr).length].concat(order.map(function(s){return g.st[s]||0}),[g.rec,g.pen])}));
+  lastFr={sheets:[['Chi tiết',s1],['Theo Tổ',s2]],n:'doisoat_gianlan'+(q?'_'+q:'')};$('xFr').disabled=false;
+}
+$('gFr').onclick=runFr;$('frSt').onchange=runFr;$('frD1').onchange=runFr;$('frD2').onchange=runFr;
+$('qFr').addEventListener('keydown',function(e){if(e.key==='Enter')runFr()});
+$('xFr').onclick=function(){if(lastFr)xl(lastFr)};
+
+document.addEventListener('click',function(e){var c=e.target.closest('.idc');if(c&&navigator.clipboard){navigator.clipboard.writeText(c.dataset.id);var t=c.style.color;c.style.color='var(--ok)';setTimeout(function(){c.style.color=t},600)}});
 function xl(o){var wb=XLSX.utils.book_new();o.sheets.forEach(function(sh){var ws=XLSX.utils.aoa_to_sheet(sh[1]);Object.keys(ws).forEach(function(k){if(k[0]!=='!'&&ws[k].t==='n')ws[k].z='#,##0'});XLSX.utils.book_append_sheet(wb,ws,sh[0])});XLSX.writeFile(wb,o.n+'.xlsx')}
 $('gR').onclick=runR;$('g3').onclick=run3;$('q3').addEventListener('keydown',function(e){if(e.key==='Enter')run3()});$('xR').onclick=exportR;$('qR').addEventListener('keydown',function(e){if(e.key==='Enter')runR()});$('gT').onclick=runT;$('showAll').onchange=runT;$('sT').onchange=runT;$('gS').onclick=runS;
 $('qT').addEventListener('keydown',function(e){if(e.key==='Enter')runT()});$('qS').addEventListener('keydown',function(e){if(e.key==='Enter')runS()});
