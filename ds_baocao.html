@@ -254,8 +254,7 @@ position:absolute;left:-30000px;top:0;background:var(--bg);color:var(--ink);padd
     });
     rows.sort(function (a, b) {
       if (state.metric === 'demand') return b.d - a.d;
-      var ua = a.r === Infinity ? 1 : 0, ub = b.r === Infinity ? 1 : 0;
-      if (ua !== ub) return ua - ub;
+      if (a.r !== b.r) return a.r === Infinity ? -1 : (b.r === Infinity ? 1 : b.r - a.r);
       return b.d - a.d;
     });
     return rows;
@@ -353,7 +352,7 @@ position:absolute;left:-30000px;top:0;background:var(--bg);color:var(--ink);padd
       return '<div class="row" tabindex="0" role="listitem" data-i="' + i + '" aria-label="' + aria + '"><span class="name">' + x.name + '</span><div class="track">' + bar + out + '</div></div>';
     }).join('');
     $('#chartcard').innerHTML =
-      '<div class="card-head"><div><h2>D/S Ratio (%) Breakdown by District</h2><p class="sub">' + DATA[state.view].label + ' · ' + rows.length + ' quận/huyện, sắp xếp theo Demand giảm dần' + (rows.some(function (x) { return x.r === Infinity; }) ? ', khu vực có Supply = 0 xếp cuối' : '') + '</p></div><div class="legend">' + legendHtml(t) + '</div></div>' +
+      '<div class="card-head"><div><h2>D/S Ratio (%) Breakdown by District</h2><p class="sub">' + DATA[state.view].label + ' · ' + rows.length + ' quận/huyện, sắp xếp theo D/S giảm dần' + (rows.some(function (x) { return x.r === Infinity; }) ? ', khu vực có Supply = 0 xếp đầu' : '') + '</p></div><div class="legend">' + legendHtml(t) + '</div></div>' +
       '<div class="chart"><div class="grid">' + grid + '</div><div class="rows" role="list">' + rowsHtml + '</div><div class="axis">' + axis + '</div></div>' +
       '<p class="note">' + noteText(rows, sums) + '</p>';
   }
